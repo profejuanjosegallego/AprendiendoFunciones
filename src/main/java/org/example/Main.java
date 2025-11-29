@@ -36,6 +36,12 @@ public class Main {
         System.out.println("Segundo mayor: " + segundoMayor);
         System.out.println();
 
+        System.out.print("Digite una contrasena para validar: ");
+        String contrasena = leer.nextLine();
+        boolean contrasenaValida = validarContrasena(contrasena);
+        System.out.println("¿Contrasena valida?: " + contrasenaValida);
+        System.out.println();
+
     }
 
     public static int calcularFactorial(int numero) {
@@ -100,6 +106,29 @@ public class Main {
             }
         }
         return segundoMayor;
+    }
+
+    public static boolean validarContrasena(String contrasena) {
+        if (contrasena == null) {
+            return false;
+        }
+        if (contrasena.length() < 8) {
+            return false;
+        }
+        boolean tieneMayuscula = false;
+        boolean tieneMinuscula = false;
+        boolean tieneDigito = false;
+        for (int indice = 0; indice < contrasena.length(); indice++) {
+            char caracter = contrasena.charAt(indice);
+            if (Character.isUpperCase(caracter)) {
+                tieneMayuscula = true;
+            } else if (Character.isLowerCase(caracter)) {
+                tieneMinuscula = true;
+            } else if (Character.isDigit(caracter)) {
+                tieneDigito = true;
+            }
+        }
+        return tieneMayuscula && tieneMinuscula && tieneDigito;
     }
 }
 
