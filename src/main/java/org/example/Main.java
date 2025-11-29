@@ -47,6 +47,23 @@ public class Main {
 
         System.out.println("El texto invertido es: " + invertirTexto(textoOriginal));
 
+        System.out.println("\n==========================");
+        System.out.println("Llamado de quinta función");
+        System.out.println("==========================");
+
+        System.out.print("\nIngrese cuántos números tendrá el arreglo: ");
+        int cantidad = scanner.nextInt();
+
+        int[] numeros = new int[cantidad];
+
+        for (int i = 0; i < cantidad; i++) {
+            System.out.print("Ingrese el siguiente número: ");
+            numeros[i] = scanner.nextInt();
+        }
+
+        int segundo = obtenerSegundoMayor(numeros);
+        System.out.println("El segundo número mayor es: " + segundo);
+
 
 
     }
