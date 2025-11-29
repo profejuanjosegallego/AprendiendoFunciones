@@ -30,6 +30,12 @@ public class Main {
         System.out.println("Texto invertido: " + textoInvertido);
         System.out.println();
 
+        System.out.println("Array de ejemplo: [5, 3, 8, 1, 9, 2]");
+        int[] numeros = {5, 3, 8, 1, 9, 2};
+        int segundoMayor = obtenerSegundoMayor(numeros);
+        System.out.println("Segundo mayor: " + segundoMayor);
+        System.out.println();
+
     }
 
     public static int calcularFactorial(int numero) {
@@ -78,6 +84,23 @@ public class Main {
         return invertido;
     }
 
+    public static int obtenerSegundoMayor(int[] numeros) {
+        if (numeros == null || numeros.length < 2) {
+            return Integer.MIN_VALUE;
+        }
+        int mayor = Integer.MIN_VALUE;
+        int segundoMayor = Integer.MIN_VALUE;
+        for (int indice = 0; indice < numeros.length; indice++) {
+            int valor = numeros[indice];
+            if (valor > mayor) {
+                segundoMayor = mayor;
+                mayor = valor;
+            } else if (valor > segundoMayor && valor != mayor) {
+                segundoMayor = valor;
+            }
+        }
+        return segundoMayor;
+    }
 }
 
 
