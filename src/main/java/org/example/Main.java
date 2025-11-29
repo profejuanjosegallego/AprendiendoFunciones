@@ -20,6 +20,22 @@ public class Main {
         int numeroPrimo = scanner.nextInt();
         System.out.println("Es número primo: " + esPrimo(numeroPrimo));
 
+        System.out.println("\n==========================");
+        System.out.println("Llamado de tercera función");
+        System.out.println("==========================");
+
+        int[][] matriz = {
+                {1, 2, 3},
+                {4, 5, 6},
+                {7, 8, 9}
+        };
+
+        System.out.println("La matriz es: ");
+        imprimirMatriz(matriz);
+
+
+
+
 
 
 
