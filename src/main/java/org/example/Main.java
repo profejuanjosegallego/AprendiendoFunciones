@@ -23,6 +23,13 @@ public class Main {
         imprimirMatriz(matriz);
         System.out.println();
 
+        leer.nextLine(); // Limpiar buffer
+        System.out.print("Digite un texto para invertir: ");
+        String textoInvertir = leer.nextLine();
+        String textoInvertido = invertirTexto(textoInvertir);
+        System.out.println("Texto invertido: " + textoInvertido);
+        System.out.println();
+
     }
 
     public static int calcularFactorial(int numero) {
@@ -61,6 +68,14 @@ public class Main {
             }
             System.out.println();
         }
+    }
+
+    public static String invertirTexto(String texto) {
+        String invertido = "";
+        for (int indice = texto.length() - 1; indice >= 0; indice--) {
+            invertido = invertido + texto.charAt(indice);
+        }
+        return invertido;
     }
 
 }
