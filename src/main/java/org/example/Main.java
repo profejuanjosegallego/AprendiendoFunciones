@@ -18,6 +18,11 @@ public class Main {
         System.out.println("¿" + numeroPrimo + " es primo?: " + esPrimoResult);
         System.out.println();
 
+        System.out.println("Imprimiendo una matriz de ejemplo:");
+        int[][] matriz = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};
+        imprimirMatriz(matriz);
+        System.out.println();
+
     }
 
     public static int calcularFactorial(int numero) {
@@ -47,6 +52,15 @@ public class Main {
             }
         }
         return true;
+    }
+
+    public static void imprimirMatriz(int[][] matriz) {
+        for (int fila = 0; fila < matriz.length; fila++) {
+            for (int columna = 0; columna < matriz[fila].length; columna++) {
+                System.out.print(matriz[fila][columna] + " ");
+            }
+            System.out.println();
+        }
     }
 
 }
