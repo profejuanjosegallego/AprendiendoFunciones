@@ -6,11 +6,19 @@ public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
+        System.out.println("==========================");
         System.out.println("Llamado de primera función");
+        System.out.println("==========================");
         System.out.print("\nIngrese el numero para saber su factorial: ");
         int numeroFactorial = scanner.nextInt();
         System.out.println("Su número en factorial es: " + calcularFactorial(numeroFactorial));
-        
+
+        System.out.println("\n==========================");
+        System.out.println("Llamado de segunda función");
+        System.out.println("==========================");
+        System.out.print("\nIngrese el numero para saber si es primo: ");
+        int numeroPrimo = scanner.nextInt();
+        System.out.println("Es número primo: " + esPrimo(numeroPrimo));
 
 
 
