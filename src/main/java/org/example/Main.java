@@ -9,15 +9,19 @@ public class Main {
         System.out.println("==========================");
         System.out.println("Llamado de primera función");
         System.out.println("==========================");
+
         System.out.print("\nIngrese el numero para saber su factorial: ");
         int numeroFactorial = scanner.nextInt();
+
         System.out.println("Su número en factorial es: " + calcularFactorial(numeroFactorial));
 
         System.out.println("\n==========================");
         System.out.println("Llamado de segunda función");
         System.out.println("==========================");
+
         System.out.print("\nIngrese el numero para saber si es primo: ");
         int numeroPrimo = scanner.nextInt();
+
         System.out.println("Es número primo: " + esPrimo(numeroPrimo));
 
         System.out.println("\n==========================");
@@ -33,10 +37,15 @@ public class Main {
         System.out.println("La matriz es: ");
         imprimirMatriz(matriz);
 
+        System.out.println("\n==========================");
+        System.out.println("Llamado de cuarta función");
+        System.out.println("==========================");
 
+        System.out.print("\nIngrese un texto para invertir: ");
+        scanner.nextLine();
+        String textoOriginal = scanner.nextLine();
 
-
-
+        System.out.println("El texto invertido es: " + invertirTexto(textoOriginal));
 
 
 
