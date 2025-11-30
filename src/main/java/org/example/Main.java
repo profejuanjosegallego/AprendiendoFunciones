@@ -64,6 +64,18 @@ public class Main {
         int segundo = obtenerSegundoMayor(numeros);
         System.out.println("El segundo número mayor es: " + segundo);
 
+        System.out.println("\n==========================");
+        System.out.println("Llamado de sexta función");
+        System.out.println("==========================");
+
+        scanner.nextLine();
+
+        System.out.print("\nIngrese una contraseña para validarla: ");
+        String contrasena = scanner.nextLine();
+
+        System.out.println("¿La contraseña es válida?: " + validarContrasena(contrasena));
+
+
 
 
     }
