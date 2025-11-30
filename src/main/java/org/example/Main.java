@@ -50,6 +50,12 @@ public class Main {
         System.out.println("Nombre formateado: " + nombreCompleto);
         System.out.println();
 
+        System.out.print("Digite un texto para contar palabras: ");
+        String textoContar = leer.nextLine();
+        int cantidadPalabras = contarPalabras(textoContar);
+        System.out.println("Cantidad de palabras: " + cantidadPalabras);
+        System.out.println();
+
     }
 
     public static int calcularFactorial(int numero) {
@@ -150,6 +156,15 @@ public class Main {
         String apellidoLimpio = apellidos.trim();
         String completo = nombreLimpio + " " + apellidoLimpio;
         return completo.toUpperCase();
+    }
+
+    public static int contarPalabras(String texto) {
+        if (texto == null || texto.trim().isEmpty()) {
+            return 0;
+        }
+        String textoLimpio = texto.trim();
+        String[] partes = textoLimpio.split("\\s+");
+        return partes.length;
     }
 }
 
