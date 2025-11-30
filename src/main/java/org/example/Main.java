@@ -126,6 +126,24 @@ public class Main {
             System.out.print(numerosOrdenar[i] + " ");
         }
 
+        System.out.println("\n==========================");
+        System.out.println("Llamado de la función 11");
+        System.out.println("==========================");
+
+        System.out.print("\nCuantas notas son: ");
+        int cantidadNotas = scanner.nextInt();
+
+        int[] notas = new int[cantidadNotas];
+
+        for (int i = 0; i < cantidadNotas; i++) {
+            System.out.print("Ingrese la siguiente nota: ");
+            notas[i] = scanner.nextInt();
+        }
+
+        System.out.println("El promedio de notas es: " + promediarNotas(notas));
+
+
+
 
     }
 
@@ -277,6 +295,18 @@ public class Main {
             }
             limite--;
         }
+    }
+
+    public static int promediarNotas(int[] notas) {
+        int definitiva = 0;
+        int sumaNotas=0;
+        for (int i = 0; i < notas.length; i++) {
+            sumaNotas = sumaNotas + notas[i];
+            definitiva = sumaNotas/notas.length;
+
+        }
+        return definitiva;
+
     }
 
 
