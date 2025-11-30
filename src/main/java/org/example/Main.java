@@ -112,7 +112,8 @@ public class Main {
 
         //Ejercicio 3//
 
-        System.out.print("Ingrese la palabra 1: ");
+leer.nextLine();
+        System.out.print("\nIngrese la palabra 1: ");
         String palabra1 = leer.nextLine();
         System.out.print("Ingrese la palabra 2: ");
         String palabra2 = leer.nextLine();
@@ -130,13 +131,13 @@ public class Main {
         System.out.println("La palabra existe: " + existe);
 
 
-        System.out.print("Ingrese un texto: ");
+        System.out.print("\nIngrese un texto: ");
         String texto = leer.nextLine();
         int cantidadDigitos = contarDigitos(texto);
 
         System.out.println("Cantidad de digitos: " + cantidadDigitos);
 
-        System.out.print("Ingrese la cedula: ");
+        System.out.print("\nIngrese la cedula: ");
         String cedula = leer.nextLine();
         System.out.print("Ingrese la longitud esperada: ");
         int longitudEsperada = leer.nextInt();
@@ -147,7 +148,7 @@ public class Main {
 
         // Ejercicio 8 //
 
-        System.out.print("Ingrese el numero 1: ");
+        System.out.print("\nIngrese el numero 1: ");
         int nume1 = leer.nextInt();
         System.out.print("Ingrese el numero 2: ");
         int nume2 = leer.nextInt();
@@ -165,6 +166,18 @@ public class Main {
         int masCercano = numeroMasCercano(numeros, objetivo);
 
         System.out.println("Numero mas cercano a " + objetivo + ": " + masCercano);
+
+        /// Ejercicio 9//
+
+        System.out.print("\nIngrese la hora (0-23): ");
+        int hora = leer.nextInt();
+        leer.nextLine();
+        System.out.print("Ingrese su nombre: ");
+        String nombre = leer.nextLine();
+
+        String saludo = generarSaludo(hora, nombre);
+
+        System.out.println(saludo);
 
     }
 
@@ -384,6 +397,18 @@ public class Main {
             }
         }
         return masCercano;
+    }
+
+    public static String generarSaludo(int hora, String nombre) {
+        String saludo = "";
+        if (hora >= 0 && hora <= 11) {
+            saludo = "Buenos dias";
+        } else if (hora >= 12 && hora <= 17) {
+            saludo = "Buenas tardes";
+        } else if (hora >= 18 && hora <= 23) {
+            saludo = "Buenas noches";
+        }
+        return saludo + " " + nombre;
     }
 }
 
