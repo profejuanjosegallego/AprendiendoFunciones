@@ -56,6 +56,12 @@ public class Main {
         System.out.println("Cantidad de palabras: " + cantidadPalabras);
         System.out.println();
 
+        System.out.print("Digite un texto para verificar si es palindromo: ");
+        String textoPalindromo = leer.nextLine();
+        boolean palindromo = esPalindromo(textoPalindromo);
+        System.out.println("¿Es palindromo?: " + palindromo);
+        System.out.println();
+
     }
 
     public static int calcularFactorial(int numero) {
@@ -165,6 +171,22 @@ public class Main {
         String textoLimpio = texto.trim();
         String[] partes = textoLimpio.split("\\s+");
         return partes.length;
+    }
+    public static boolean esPalindromo(String texto) {
+        if (texto == null) {
+            return false;
+        }
+        String limpio = texto.toLowerCase().replace(" ", "");
+        int izquierda = 0;
+        int derecha = limpio.length() - 1;
+        while (izquierda < derecha) {
+            if (limpio.charAt(izquierda) != limpio.charAt(derecha)) {
+                return false;
+            }
+            izquierda++;
+            derecha--;
+        }
+        return true;
     }
 }
 
