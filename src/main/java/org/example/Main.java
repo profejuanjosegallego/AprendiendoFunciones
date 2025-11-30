@@ -136,6 +136,15 @@ public class Main {
 
         System.out.println("Cantidad de digitos: " + cantidadDigitos);
 
+        System.out.print("Ingrese la cedula: ");
+        String cedula = leer.nextLine();
+        System.out.print("Ingrese la longitud esperada: ");
+        int longitudEsperada = leer.nextInt();
+
+        boolean cedulaValida = validarCedula(cedula, longitudEsperada);
+
+        System.out.println("Cedula valida: " + cedulaValida);
+
     }
 
     public static int calcularFactorial(int numero) {
@@ -328,6 +337,18 @@ public class Main {
             }
         }
         return contador;
+    }
+
+    public static boolean validarCedula(String cedula, int longitudEsperada) {
+        if (cedula.length() != longitudEsperada) {
+            return false;
+        }
+        for (int i = 0; i < cedula.length(); i++) {
+            if (!Character.isDigit(cedula.charAt(i))) {
+                return false;
+            }
+        }
+        return true;
     }
 }
 
