@@ -96,6 +96,16 @@ public class Main {
 
         System.out.println("La cantidad de palabras es: " + contarPalabras(texto));
 
+        System.out.println("\n==========================");
+        System.out.println("Llamado de novena función");
+        System.out.println("==========================");
+
+        System.out.print("\nIngrese un texto para verificar si es palíndromo: ");
+        String textoPalindromo = scanner.nextLine();
+
+        System.out.println("¿El texto es palíndromo?: " + esPalindromo(textoPalindromo));
+
+
 
 
 
