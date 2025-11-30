@@ -145,6 +145,27 @@ public class Main {
 
         System.out.println("Cedula valida: " + cedulaValida);
 
+        // Ejercicio 8 //
+
+        System.out.print("Ingrese el numero 1: ");
+        int nume1 = leer.nextInt();
+        System.out.print("Ingrese el numero 2: ");
+        int nume2 = leer.nextInt();
+        System.out.print("Ingrese el numero 3: ");
+        int nume3 = leer.nextInt();
+        System.out.print("Ingrese el numero 4: ");
+        int nume4 = leer.nextInt();
+        System.out.print("Ingrese el numero 5: ");
+        int nume5 = leer.nextInt();
+
+        System.out.print("Ingrese el numero objetivo: ");
+        int objetivo = leer.nextInt();
+
+        int[] numerosss = {num1, num2, num3, num4, num5};
+        int masCercano = numeroMasCercano(numeros, objetivo);
+
+        System.out.println("Numero mas cercano a " + objetivo + ": " + masCercano);
+
     }
 
     public static int calcularFactorial(int numero) {
@@ -349,6 +370,20 @@ public class Main {
             }
         }
         return true;
+    }
+
+    public static int numeroMasCercano(int[] numeros, int objetivo) {
+        int masCercano = numeros[0];
+        int menorDiferencia = Math.abs(numeros[0] - objetivo);
+
+        for (int i = 1; i < numeros.length; i++) {
+            int diferencia = Math.abs(numeros[i] - objetivo);
+            if (diferencia < menorDiferencia) {
+                menorDiferencia = diferencia;
+                masCercano = numeros[i];
+            }
+        }
+        return masCercano;
     }
 }
 
