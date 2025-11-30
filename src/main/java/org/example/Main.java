@@ -161,6 +161,26 @@ public class Main {
 
         System.out.println("La cantidad de números que sobrepasaron el limite es: " + contarCuantosPasaronElLimite(numerosLimite,limite));
 
+        System.out.println("\n==========================");
+        System.out.println("Llamado de la función 13");
+        System.out.println("==========================");
+
+        System.out.print("\nCuantas palabras tendra el arreglo: ");
+        int cantidadPalabras = scanner.nextInt();
+        scanner.nextLine();
+
+        String[] palabras = new String[cantidadPalabras];
+
+        for (int i = 0; i < cantidadPalabras; i++) {
+            System.out.print("Ingrese una palabra: ");
+            palabras[i] = scanner.nextLine();
+        }
+
+        System.out.print("Ingrese la palabra buscada: ");
+        String palabraBuscada = scanner.nextLine();
+
+        System.out.println("¿Esta su palabra en el arreglo?: " + buscarPalabra(palabras,palabraBuscada));
+
 
 
 
@@ -321,9 +341,9 @@ public class Main {
         int sumaNotas=0;
         for (int i = 0; i < notas.length; i++) {
             sumaNotas = sumaNotas + notas[i];
-            definitiva = sumaNotas/notas.length;
 
         }
+        definitiva = sumaNotas/notas.length;
         return definitiva;
 
     }
@@ -338,6 +358,16 @@ public class Main {
         }
         return contadorPasaronLimite;
     }
+
+    public static boolean buscarPalabra(String[] palabras, String palabraBuscada) {
+        for (int i = 0; i < palabras.length; i++) {
+            if (palabras[i].equalsIgnoreCase(palabraBuscada)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
 
 
     // 1. Crear una función estática que reciba un arreglo de enteros llamado notas
