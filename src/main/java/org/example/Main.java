@@ -1,7 +1,10 @@
 package org.example;
 
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
+        Scanner leerTeclado = new Scanner(System.in);
         String redColor = "\u001B[31m";
         String greenColor = "\u001B[32m";
         String yellowColor = "\u001B[33m";
@@ -9,17 +12,104 @@ public class Main {
         String purpleColor = "\u001B[35m";
         String whiteColor = "\u001B[37m";
         System.out.println( greenColor + "¡FABRICA DE FUNCIONES!");
+
+        Integer numero;
+        //LLAMADO DE FUNCIONES
+        //1°
+        while (true){
+            System.out.print(blueColor + "Ingrese un numero para calcular el Factorial: " + whiteColor);
+            numero = leerTeclado.nextInt();
+            Integer resultado = calcularFactorial(numero);
+            //SALIDAS
+            if (resultado == -1){
+                System.out.println(redColor + "No se puede calcular el Factorial de un numero negativo, ingrese un numero valido nuevamente");
+            } else {
+                System.out.println("El Factorial del numero " + numero + " es: " + yellowColor + resultado);
+                break;
+            }
+        }
+
+        //2°
+        while (true){
+            System.out.print(blueColor + "Ingrese un numero para validar si es primo " + whiteColor);
+            numero = leerTeclado.nextInt();
+            Boolean resultado = esPrimo(numero);
+            //SALIDAS
+            if (resultado){
+                System.out.println("El numero " + numero + " es primo.");
+                break;
+            }else {
+                System.out.println(redColor + "El numero " + numero + " no es primo, ingrese otro nuevamente.\n");
+            }
+        }
+
+        //3°
+        System.out.print(blueColor + "Ingrese el número de filas: " + whiteColor);
+        int filas = leerTeclado.nextInt();
+
+        System.out.print(blueColor + "Ingrese el número de columnas: " + whiteColor);
+        int columnas = leerTeclado.nextInt();
+
+        int[][] matriz = new int[filas][columnas];
+
+        System.out.println(yellowColor + "\nIngrese los valores de la matriz separados por espacios:\n" + whiteColor);
+
+        for (int f = 0; f < filas; f++) {
+            System.out.print(blueColor + "Fila " + f + ": " + whiteColor);
+            for (int c = 0; c < columnas; c++) {
+                matriz[f][c] = leerTeclado.nextInt();
+            }
+        }
+        System.out.println("\n" + greenColor + "La matriz organizada es:\n" + whiteColor);
+        imprimirMatriz(matriz);
+
+        //4°
+        leerTeclado.nextLine();
+
+        System.out.print("\n" + blueColor + "Ingrese un texto: ");
+        String texto = leerTeclado.nextLine();
+
+        String resultado = invertirTexto(texto);
+
+        System.out.println(purpleColor + "Texto invertido: " + resultado);
+
+        //5°
+        while (true) {
+            System.out.print("\n" + blueColor + "¿Cuántos números desea ingresar?: " + whiteColor);
+            int cantidad = leerTeclado.nextInt();
+
+            if (cantidad < 2) {
+                System.out.println(redColor + "Debe ingresar al menos dos números para calcular el segundo mayor.\n");
+                continue;
+            }
+
+            int[] numeros = new int[cantidad];
+            System.out.println(yellowColor + "\nIngrese los " + cantidad + " números:" + whiteColor);
+            for (int i = 0; i < cantidad; i++) {
+                System.out.print(blueColor + "Número " + (i + 1) + ": " + whiteColor);
+                numeros[i] = leerTeclado.nextInt();
+            }
+
+            int segundoMayor = obtenerSegundoMayor(numeros);
+            System.out.println(purpleColor + "\nEl segundo número mayor es: " + yellowColor + segundoMayor + "\n");
+            break;
+        }
+
+        //6°
+        
     }
+
+
 
     //FABRICA DE FUNCIONES 🛞
 
     // PRIMERA FUNCION: *************************************************************************** //
-    public static int calcularFactorial(int numero) {
+    public static Integer calcularFactorial(Integer numero) {
         if (numero < 0) {
             return -1;
         }
-        int resultado = 1;
-        for (int contador = 1; contador <= numero; contador++) {
+        Integer resultado = 1;
+        for (Integer contador = 1; contador <= numero; contador++) {
             resultado = resultado * contador;
         }
         return resultado;
@@ -28,7 +118,7 @@ public class Main {
 
     // SEGUNDA FUNCION: *************************************************************************** //
 
-    public static boolean esPrimo(int numero) {
+    public static boolean esPrimo(Integer numero) {
         if (numero <= 1) {
             return false;
         }
@@ -38,7 +128,7 @@ public class Main {
         if (numero % 2 == 0) {
             return false;
         }
-        for (int divisor = 3; divisor * divisor <= numero; divisor += 2) {
+        for (Integer divisor = 3; divisor * divisor <= numero; divisor += 2) {
             if (numero % divisor == 0) {
                 return false;
             }
