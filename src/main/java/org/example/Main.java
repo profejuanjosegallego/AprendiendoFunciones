@@ -1,13 +1,54 @@
 package org.example;
 
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
         System.out.println("Hello world!");
+        //simulando para pedir datos
+        Scanner leer= new Scanner(System.in);
+
+        System.out.print("Ingrese un número: ");
+        int numero = leer.nextInt();
+        leer.nextLine();
+
+        System.out.print("Ingrese un texto: ");
+        String texto = leer.nextLine();
+
+        // matriz
+        int[][] matriz = {
+                {1, 2, 3},
+                {4, 5, 6}
+        };
+        // arreglo de enteros
+        int[] numeros = {5, 10, 3, 8};
+        //llamando las funciones
+
+        // llamando a calcular factorial
+        int factorial = calcularFactorial(numero);
+        //llamando a es primo
+        boolean primo= esPrimo(numero);
+        // llamando a invertir texto
+        String textoInvertido= invertirTexto(texto);
+        // llamando a segundo mayor
+        int segundoMayor= obtenerSegundoMayor(numeros);
+
+
+
+        //salidas
+        System.out.println("Factorial: " + factorial);
+        System.out.println("¿Es primo?: " + primo);
+        imprimirMatriz(matriz); // //Si una función es void, NO se guarda en variable, con esto se llama y se imprime
+        System.out.println("Texto invertido: " + textoInvertido);
+        System.out.println("Segundo mayor: " + segundoMayor);
+
+
+
+
+
     }
 
-
     //FABRICA DE FUNCIONES 🛞
-
 
     public static int calcularFactorial(int numero) {
         if (numero < 0) {
