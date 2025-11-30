@@ -23,7 +23,7 @@ public class Main {
         imprimirMatriz(matriz);
         System.out.println();
 
-        leer.nextLine(); // Limpiar buffer
+        leer.nextLine();
         System.out.print("Digite un texto para invertir: ");
         String textoInvertir = leer.nextLine();
         String textoInvertido = invertirTexto(textoInvertir);
@@ -40,6 +40,14 @@ public class Main {
         String contrasena = leer.nextLine();
         boolean contrasenaValida = validarContrasena(contrasena);
         System.out.println("¿Contrasena valida?: " + contrasenaValida);
+        System.out.println();
+
+        System.out.print("Digite los nombres: ");
+        String nombres = leer.nextLine();
+        System.out.print("Digite los apellidos: ");
+        String apellidos = leer.nextLine();
+        String nombreCompleto = formatearNombreCompleto(nombres, apellidos);
+        System.out.println("Nombre formateado: " + nombreCompleto);
         System.out.println();
 
     }
@@ -129,6 +137,19 @@ public class Main {
             }
         }
         return tieneMayuscula && tieneMinuscula && tieneDigito;
+    }
+
+    public static String formatearNombreCompleto(String nombres, String apellidos) {
+        if (nombres == null) {
+            nombres = "";
+        }
+        if (apellidos == null) {
+            apellidos = "";
+        }
+        String nombreLimpio = nombres.trim();
+        String apellidoLimpio = apellidos.trim();
+        String completo = nombreLimpio + " " + apellidoLimpio;
+        return completo.toUpperCase();
     }
 }
 
