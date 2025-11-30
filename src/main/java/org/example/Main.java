@@ -108,6 +108,23 @@ public class Main {
 
         System.out.println("Cantidad de numeros mayores que " + limite + ": " + cantidad);
 
+        System.out.print("Ingrese la palabra 1: ");
+        String palabra1 = leer.nextLine();
+        System.out.print("Ingrese la palabra 2: ");
+        String palabra2 = leer.nextLine();
+        System.out.print("Ingrese la palabra 3: ");
+        String palabra3 = leer.nextLine();
+        System.out.print("Ingrese la palabra 4: ");
+        String palabra4 = leer.nextLine();
+
+        System.out.print("Ingrese la palabra a buscar: ");
+        String palabraBuscada = leer.nextLine();
+
+        String[] palabras = {palabra1, palabra2, palabra3, palabra4};
+        boolean existe = buscarPalabra(palabras, palabraBuscada);
+
+        System.out.println("La palabra existe: " + existe);
+
 
     }
 
@@ -274,7 +291,16 @@ public class Main {
         }
         return contador;
     }
+    public static boolean buscarPalabra(String[] palabras, String palabraBuscada) {
+        for (String palabra : palabras) {
+            if (palabra.equalsIgnoreCase(palabraBuscada)) {
+                return true;
+            }
+        }
+        return false;
+    }
 }
+
 
 
 
