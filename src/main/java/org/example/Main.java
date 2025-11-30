@@ -6,7 +6,7 @@ public class Main {
     public static void main(String[] args) {
         System.out.println("Hello world!");
         //simulando para pedir datos
-        Scanner leer= new Scanner(System.in);
+        Scanner leer = new Scanner(System.in);
 
         System.out.print("Ingrese un número: ");
         int numero = leer.nextInt();
@@ -15,6 +15,21 @@ public class Main {
         System.out.print("Ingrese un texto: ");
         String texto = leer.nextLine();
 
+        System.out.print("Ingrese contraseña: ");
+        String contrasena = leer.nextLine();
+
+        System.out.print("Ingrese sus nombres: ");
+        String nombres = leer.nextLine();
+
+        System.out.print("Ingrese sus apellidos: ");
+        String apellidos = leer.nextLine();
+
+        System.out.print("Ingrese una frase: ");
+        String frase = leer.nextLine();
+
+        System.out.print("Ingrese un texto para validar palíndromo: ");
+        String textoPalindromo = leer.nextLine();
+
         // matriz
         int[][] matriz = {
                 {1, 2, 3},
@@ -22,6 +37,9 @@ public class Main {
         };
         // arreglo de enteros
         int[] numeros = {5, 10, 3, 8};
+        //Usé un arreglo predefinido para probar el algoritmo de ordenamiento burbuja sin entrada del usuario
+        int[] digitos = {8, 3, 5, 1, 4};
+
         //llamando las funciones
 
         // llamando a calcular factorial
@@ -32,6 +50,18 @@ public class Main {
         String textoInvertido= invertirTexto(texto);
         // llamando a segundo mayor
         int segundoMayor= obtenerSegundoMayor(numeros);
+        //llamando  validar contraseña
+        boolean valida= validarContrasena(contrasena);
+        // llamando formatear NombreCompleto
+        String nombreCompleto = formatearNombreCompleto(nombres, apellidos);
+        //llamando contarPalabras
+        int cantidad = contarPalabras(frase);
+        // llamando a esPalindromo
+        boolean palindromo = esPalindromo(textoPalindromo);
+        // llamando a ordenar burbuja
+        ordenarBurbuja(digitos); //funcion void
+
+
 
 
 
@@ -41,13 +71,16 @@ public class Main {
         imprimirMatriz(matriz); // //Si una función es void, NO se guarda en variable, con esto se llama y se imprime
         System.out.println("Texto invertido: " + textoInvertido);
         System.out.println("Segundo mayor: " + segundoMayor);
-
-
-
-
+        System.out.println("¿La contraseña es válida?: " + valida);
+        System.out.println("Su nombre completo es: " + nombreCompleto);
+        System.out.println("Cantidad de palabras: " + cantidad);
+        System.out.println("El texto es palindromo? " + palindromo);
+        System.out.println("Arreglo ordenado:");
+        for (int i = 0; i < digitos.length; i++) {
+            System.out.print(digitos[i] + " ");
+        }
 
     }
-
     //FABRICA DE FUNCIONES 🛞
 
     public static int calcularFactorial(int numero) {
