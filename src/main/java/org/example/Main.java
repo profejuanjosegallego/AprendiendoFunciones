@@ -96,7 +96,108 @@ public class Main {
         }
 
         //6°
-        
+        leerTeclado.nextLine(); // limpiar buffer antes de leer texto
+
+        while (true) {
+            System.out.print(blueColor + "Ingrese una contraseña para validar: " + whiteColor);
+            String contrasena = leerTeclado.nextLine();
+
+            boolean esValida = validarContrasena(contrasena);
+
+            if (esValida) {
+                System.out.println(greenColor + "Contraseña válida: cumple con los requisitos de seguridad.\n");
+                break;
+            } else {
+                System.out.println(redColor + "Contraseña inválida. Debe tener:\n" +
+                        "- Al menos 8 caracteres\n" +
+                        "- Una letra mayúscula\n" +
+                        "- Una letra minúscula\n" +
+                        "- Un número\n");
+            }
+        }
+
+        //7°
+        while (true) {
+            System.out.print(blueColor + "Ingrese sus nombres: " + whiteColor);
+            String nombres = leerTeclado.nextLine();
+
+            System.out.print(blueColor + "Ingrese sus apellidos: " + whiteColor);
+            String apellidos = leerTeclado.nextLine();
+
+            String nombreFormateado = formatearNombreCompleto(nombres, apellidos);
+
+            if (nombres.trim().isEmpty() || apellidos.trim().isEmpty()) {
+                System.out.println(redColor + "Debe ingresar tanto nombres como apellidos válidos.\n");
+                continue;
+            }
+            if (nombreFormateado.trim().isEmpty()) {
+                System.out.println(redColor + "Debe ingresar al menos un nombre y un apellido válidos.\n");
+                continue;
+            }
+            System.out.println(purpleColor + "Nombre completo formateado: " + yellowColor + nombreFormateado + "\n");
+            break;
+        }
+
+        //8°
+        while (true) {
+            System.out.print(blueColor + "Ingrese un texto para contar sus palabras: " + whiteColor);
+            String textoEntrada = leerTeclado.nextLine();
+
+            int cantidadPalabras = contarPalabras(textoEntrada);
+
+            if (cantidadPalabras == 0) {
+                System.out.println(redColor + "El texto no contiene palabras válidas, intente nuevamente.\n");
+                continue;
+            }
+
+            System.out.println(purpleColor + "El texto contiene: " + yellowColor + cantidadPalabras + purpleColor + " palabra(s).\n");
+            break;
+        }
+
+        //9°
+        while (true) {
+            System.out.print(blueColor + "Ingrese una palabra o frase para validar si es palíndromo: " + whiteColor);
+            String textoPalindromo = leerTeclado.nextLine();
+
+            if (textoPalindromo.trim().isEmpty()) {
+                System.out.println(redColor + "El texto no puede estar vacío. Intente nuevamente.\n");
+                continue;
+            }
+
+            boolean resultadoPalindromo = esPalindromo(textoPalindromo);
+
+            if (resultadoPalindromo) {
+                System.out.println(greenColor + "'" + textoPalindromo + "' es un palíndromo.\n");
+                break;
+            } else {
+                System.out.println(redColor + "'" + textoPalindromo + "' no es un palíndromo. Intente con otra palabra o frase.\n");
+            }
+        }
+
+        //10°
+        while (true) {
+            System.out.print(blueColor + "¿Cuántos números desea ordenar?: " + whiteColor);
+            int cantidad = leerTeclado.nextInt();
+
+            if (cantidad <= 0) {
+                System.out.println(redColor + "Debe ingresar una cantidad positiva de números.\n");
+                continue;
+            }
+
+            int[] numeros = new int[cantidad];
+            System.out.println(yellowColor + "\nIngrese los " + cantidad + " números:" + whiteColor);
+            for (int i = 0; i < cantidad; i++) {
+                System.out.print(blueColor + "Número " + (i + 1) + ": " + whiteColor);
+                numeros[i] = leerTeclado.nextInt();
+            }
+            ordenarBurbuja(numeros);
+            System.out.println(purpleColor + "\nNúmeros ordenados de menor a mayor:" + whiteColor);
+            for (int num : numeros) {
+                System.out.print(yellowColor + num + " ");
+            }
+            System.out.println("\n");
+            break;
+        }
     }
 
 
