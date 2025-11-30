@@ -34,7 +34,7 @@ public class Main {
                 {7, 8, 9}
         };
 
-        System.out.println("La matriz es: ");
+        System.out.println("\nLa matriz es: ");
         imprimirMatriz(matriz);
 
         System.out.println("\n==========================");
@@ -105,10 +105,26 @@ public class Main {
 
         System.out.println("¿El texto es palíndromo?: " + esPalindromo(textoPalindromo));
 
+        System.out.println("\n==========================");
+        System.out.println("Llamado de décima función");
+        System.out.println("==========================");
 
+        System.out.print("\n¿Cuántos números quiere ingresar para ordenar?: ");
+        int cantidadNumeros = scanner.nextInt();
 
+        int[] numerosOrdenar = new int[cantidadNumeros];
 
+        for (int i = 0; i < cantidadNumeros; i++) {
+            System.out.print("Ingrese el siguiente número: ");
+            numerosOrdenar[i] = scanner.nextInt();
+        }
 
+        ordenarBurbuja(numerosOrdenar);
+
+        System.out.print("Arreglo ordenado: ");
+        for (int i = 0; i < numerosOrdenar.length; i++) {
+            System.out.print(numerosOrdenar[i] + " ");
+        }
 
 
     }
