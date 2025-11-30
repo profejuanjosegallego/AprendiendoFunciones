@@ -62,6 +62,15 @@ public class Main {
         System.out.println("¿Es palindromo?: " + palindromo);
         System.out.println();
 
+        System.out.println("Array de ejemplo desorganizado': [64, 34, 25, 12, 22]");
+        int[] desordenado = {64, 34, 25, 12, 22};
+        ordenarBurbuja(desordenado);
+        System.out.print("Array despues de ordenar: ");
+        for (int num : desordenado) {
+            System.out.print(num + " ");
+        }
+        System.out.println();
+
     }
 
     public static int calcularFactorial(int numero) {
@@ -187,6 +196,25 @@ public class Main {
             derecha--;
         }
         return true;
+    }
+    public static void ordenarBurbuja(int[] numeros) {
+        if (numeros == null || numeros.length == 0) {
+            return;
+        }
+        boolean huboIntercambio = true;
+        int limite = numeros.length - 1;
+        while (huboIntercambio) {
+            huboIntercambio = false;
+            for (int indice = 0; indice < limite; indice++) {
+                if (numeros[indice] > numeros[indice + 1]) {
+                    int temporal = numeros[indice];
+                    numeros[indice] = numeros[indice + 1];
+                    numeros[indice + 1] = temporal;
+                    huboIntercambio = true;
+                }
+            }
+            limite--;
+        }
     }
 }
 
