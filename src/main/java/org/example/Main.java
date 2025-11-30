@@ -2,13 +2,18 @@ package org.example;
 
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Hello world!");
+        String redColor = "\u001B[31m";
+        String greenColor = "\u001B[32m";
+        String yellowColor = "\u001B[33m";
+        String blueColor = "\u001B[34m";
+        String purpleColor = "\u001B[35m";
+        String whiteColor = "\u001B[37m";
+        System.out.println( greenColor + "¡FABRICA DE FUNCIONES!");
     }
-
 
     //FABRICA DE FUNCIONES 🛞
 
-
+    // PRIMERA FUNCION: *************************************************************************** //
     public static int calcularFactorial(int numero) {
         if (numero < 0) {
             return -1;
@@ -19,6 +24,9 @@ public class Main {
         }
         return resultado;
     }
+    // *************************************************************************** //
+
+    // SEGUNDA FUNCION: *************************************************************************** //
 
     public static boolean esPrimo(int numero) {
         if (numero <= 1) {
@@ -37,6 +45,9 @@ public class Main {
         }
         return true;
     }
+    // *************************************************************************** //
+
+    // TERCERA FUNCION: *************************************************************************** //
 
     public static void imprimirMatriz(int[][] matriz) {
         for (int fila = 0; fila < matriz.length; fila++) {
@@ -46,6 +57,9 @@ public class Main {
             System.out.println();
         }
     }
+    // *************************************************************************** //
+
+    // CUARTA FUNCION: *************************************************************************** //
 
     public static String invertirTexto(String texto) {
         String invertido = "";
@@ -54,6 +68,9 @@ public class Main {
         }
         return invertido;
     }
+    // *************************************************************************** //
+
+    // QUINTA FUNCION: *************************************************************************** //
 
     public static int obtenerSegundoMayor(int[] numeros) {
         if (numeros == null || numeros.length < 2) {
@@ -72,6 +89,9 @@ public class Main {
         }
         return segundoMayor;
     }
+    // *************************************************************************** //
+
+    // SEXTA FUNCION: *************************************************************************** //
 
     public static boolean validarContrasena(String contrasena) {
         if (contrasena == null) {
@@ -95,6 +115,9 @@ public class Main {
         }
         return tieneMayuscula && tieneMinuscula && tieneDigito;
     }
+    // *************************************************************************** //
+
+    // SEPTIMA FUNCION: *************************************************************************** //
 
     public static String formatearNombreCompleto(String nombres, String apellidos) {
         if (nombres == null) {
@@ -108,6 +131,9 @@ public class Main {
         String completo = nombreLimpio + " " + apellidoLimpio;
         return completo.toUpperCase();
     }
+    // *************************************************************************** //
+
+    // OCTAVA FUNCION: *************************************************************************** //
 
     public static int contarPalabras(String texto) {
         if (texto == null || texto.trim().isEmpty()) {
@@ -117,6 +143,9 @@ public class Main {
         String[] partes = textoLimpio.split("\\s+");
         return partes.length;
     }
+    // *************************************************************************** //
+
+    // NOVENA FUNCION: *************************************************************************** //
 
     public static boolean esPalindromo(String texto) {
         if (texto == null) {
@@ -134,6 +163,9 @@ public class Main {
         }
         return true;
     }
+    // *************************************************************************** //
+
+    // DECIMA FUNCION: *************************************************************************** //
 
     public static void ordenarBurbuja(int[] numeros) {
         if (numeros == null || numeros.length == 0) {
@@ -154,6 +186,7 @@ public class Main {
             limite--;
         }
     }
+    // *************************************************************************** //
 
 
     // 1. Crear una función estática que reciba un arreglo de enteros llamado notas
