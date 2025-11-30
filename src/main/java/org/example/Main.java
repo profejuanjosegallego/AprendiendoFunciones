@@ -73,7 +73,7 @@ public class Main {
 
 
         //Ejercicio 1//
-        System.out.print("Ingrese la nota 1: ");
+        System.out.print("\nIngrese la nota 1: ");
         int nota1 = leer.nextInt();
         System.out.print("Ingrese la nota 2: ");
         int nota2 = leer.nextInt();
@@ -87,6 +87,26 @@ public class Main {
         int[] notas = {nota1, nota2, nota3, nota4, nota5};
         int promedio = calcularPromedio(notas);
         System.out.println("Promedio de las notas: " + promedio);
+
+        ///Ejercicio 2 //
+
+        System.out.print("\nIngrese el numero 1: ");
+        int num1 = leer.nextInt();
+        System.out.print("Ingrese el numero 2: ");
+        int num2 = leer.nextInt();
+        System.out.print("Ingrese el numero 3: ");
+        int num3 = leer.nextInt();
+        System.out.print("Ingrese el numero 4: ");
+        int num4 = leer.nextInt();
+        System.out.print("Ingrese el numero 5: ");
+        int num5 = leer.nextInt();
+
+        System.out.print("Ingrese el limite: ");
+        int limite = leer.nextInt();
+        int[] numeross = {num1, num2, num3, num4, num5};
+        int cantidad = contarMayoresQueLimite(numeross, limite);
+
+        System.out.println("Cantidad de numeros mayores que " + limite + ": " + cantidad);
 
 
     }
@@ -245,7 +265,17 @@ public class Main {
         int promedio = suma / notas.length;
         return promedio;
     }
+    public static int contarMayoresQueLimite(int[] numeros, int limite) {
+        int contador = 0;
+        for (int numero : numeros) {
+            if (numero > limite) {
+                contador = contador + 1;
+            }
+        }
+        return contador;
+    }
 }
+
 
 
 
