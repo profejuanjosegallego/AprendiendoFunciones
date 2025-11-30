@@ -1,11 +1,13 @@
 package org.example;
 
 import java.util.Scanner;
+import java.util.Arrays;
 
 public class Main {
     public static void main(String[] args) {
         Scanner leer = new Scanner(System.in);
         /// Ejercicio 5//
+        System.out.println("Ejercicio 5: Mostrar menu de opciones\n");
         mostrarMenu();
 
         System.out.print("Digite un numero para calcular factorial: ");
@@ -75,7 +77,8 @@ public class Main {
 
 
         //Ejercicio 1//
-        System.out.print("\nIngrese la nota 1: ");
+        System.out.println("\nEjercicio 1: Calcular promedio de notas");
+        System.out.print("Ingrese la nota 1: ");
         int nota1 = leer.nextInt();
         System.out.print("Ingrese la nota 2: ");
         int nota2 = leer.nextInt();
@@ -92,6 +95,7 @@ public class Main {
 
         ///Ejercicio 2 //
 
+        System.out.println("\nEjercicio 2: Contar numeros mayores que limite");
         System.out.print("\nIngrese el numero 1: ");
         int num1 = leer.nextInt();
         System.out.print("Ingrese el numero 2: ");
@@ -111,8 +115,8 @@ public class Main {
         System.out.println("Cantidad de numeros mayores que " + limite + ": " + cantidad);
 
         //Ejercicio 3//
-
-leer.nextLine();
+        System.out.println("\nEjercicio 3: Buscar palabra en lista");
+        leer.nextLine();
         System.out.print("\nIngrese la palabra 1: ");
         String palabra1 = leer.nextLine();
         System.out.print("Ingrese la palabra 2: ");
@@ -130,13 +134,15 @@ leer.nextLine();
 
         System.out.println("La palabra existe: " + existe);
 
-
+//EJERCICO 6//
+        System.out.println("\nEjercicio 6: Contar digitos en texto");
         System.out.print("\nIngrese un texto: ");
         String texto = leer.nextLine();
         int cantidadDigitos = contarDigitos(texto);
 
         System.out.println("Cantidad de digitos: " + cantidadDigitos);
-
+//ejercico 7//
+        System.out.println("\nEjercicio 7: Validar cedula");
         System.out.print("\nIngrese la cedula: ");
         String cedula = leer.nextLine();
         System.out.print("Ingrese la longitud esperada: ");
@@ -147,6 +153,7 @@ leer.nextLine();
         System.out.println("Cedula valida: " + cedulaValida);
 
         // Ejercicio 8 //
+        System.out.println("\nEjercicio 8: Encontrar numero mas cercano");
 
         System.out.print("\nIngrese el numero 1: ");
         int nume1 = leer.nextInt();
@@ -159,7 +166,7 @@ leer.nextLine();
         System.out.print("Ingrese el numero 5: ");
         int nume5 = leer.nextInt();
 
-        System.out.print("Ingrese el numero objetivo: ");
+        System.out.print("\nIngrese el numero objetivo: ");
         int objetivo = leer.nextInt();
 
         int[] numerosss = {num1, num2, num3, num4, num5};
@@ -168,6 +175,7 @@ leer.nextLine();
         System.out.println("Numero mas cercano a " + objetivo + ": " + masCercano);
 
         /// Ejercicio 9//
+        System.out.println("\nEjercicio 9: Generar saludo por hora");
 
         System.out.print("\nIngrese la hora (0-23): ");
         int hora = leer.nextInt();
@@ -178,6 +186,18 @@ leer.nextLine();
         String saludo = generarSaludo(hora, nombre);
 
         System.out.println(saludo);
+
+        //EJercicio 10 //
+        System.out.println("\nEjercicio 10: Verificar anagramas");
+
+        System.out.print("\nIngrese el primer texto: ");
+        String texto1 = leer.nextLine();
+        System.out.print("Ingrese el segundo texto: ");
+        String texto2 = leer.nextLine();
+
+        boolean sonAnagramas = verificarAnagramas(texto1, texto2);
+
+        System.out.println("Son anagramas: " + sonAnagramas);
 
     }
 
@@ -289,6 +309,7 @@ leer.nextLine();
         String[] partes = textoLimpio.split("\\s+");
         return partes.length;
     }
+
     public static boolean esPalindromo(String texto) {
         if (texto == null) {
             return false;
@@ -305,6 +326,7 @@ leer.nextLine();
         }
         return true;
     }
+
     public static void ordenarBurbuja(int[] numeros) {
         if (numeros == null || numeros.length == 0) {
             return;
@@ -324,6 +346,7 @@ leer.nextLine();
             limite--;
         }
     }
+
     public static int calcularPromedio(int[] notas) {
         if (notas == null || notas.length == 0) {
             return 0;
@@ -335,6 +358,7 @@ leer.nextLine();
         int promedio = suma / notas.length;
         return promedio;
     }
+
     public static int contarMayoresQueLimite(int[] numeros, int limite) {
         int contador = 0;
         for (int numero : numeros) {
@@ -344,6 +368,7 @@ leer.nextLine();
         }
         return contador;
     }
+
     public static boolean buscarPalabra(String[] palabras, String palabraBuscada) {
         for (String palabra : palabras) {
             if (palabra.equalsIgnoreCase(palabraBuscada)) {
@@ -351,7 +376,11 @@ leer.nextLine();
             }
         }
         return false;
+
     }
+
+
+
     public static void mostrarMenu() {
         System.out.println("===== MENU =====");
         System.out.println("1. Registrar");
@@ -409,6 +438,23 @@ leer.nextLine();
             saludo = "Buenas noches";
         }
         return saludo + " " + nombre;
+    }
+
+    public static boolean verificarAnagramas(String texto1, String texto2) {
+        String limpio1 = texto1.toLowerCase().replace(" ", "");
+        String limpio2 = texto2.toLowerCase().replace(" ", "");
+
+        if (limpio1.length() != limpio2.length()) {
+            return false;
+        }
+
+        char[] caracteres1 = limpio1.toCharArray();
+        char[] caracteres2 = limpio2.toCharArray();
+
+        Arrays.sort(caracteres1);
+        Arrays.sort(caracteres2);
+
+        return Arrays.equals(caracteres1, caracteres2);
     }
 }
 
