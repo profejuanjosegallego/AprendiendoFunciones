@@ -71,6 +71,24 @@ public class Main {
         }
         System.out.println();
 
+
+        //Ejercicio 1//
+        System.out.print("Ingrese la nota 1: ");
+        int nota1 = leer.nextInt();
+        System.out.print("Ingrese la nota 2: ");
+        int nota2 = leer.nextInt();
+        System.out.print("Ingrese la nota 3: ");
+        int nota3 = leer.nextInt();
+        System.out.print("Ingrese la nota 4: ");
+        int nota4 = leer.nextInt();
+        System.out.print("Ingrese la nota 5: ");
+        int nota5 = leer.nextInt();
+
+        int[] notas = {nota1, nota2, nota3, nota4, nota5};
+        int promedio = calcularPromedio(notas);
+        System.out.println("Promedio de las notas: " + promedio);
+
+
     }
 
     public static int calcularFactorial(int numero) {
@@ -216,6 +234,18 @@ public class Main {
             limite--;
         }
     }
+    public static int calcularPromedio(int[] notas) {
+        if (notas == null || notas.length == 0) {
+            return 0;
+        }
+        int suma = 0;
+        for (int nota : notas) {
+            suma = suma + nota;
+        }
+        int promedio = suma / notas.length;
+        return promedio;
+    }
 }
+
 
 
