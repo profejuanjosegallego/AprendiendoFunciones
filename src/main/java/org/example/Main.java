@@ -5,6 +5,8 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner leer = new Scanner(System.in);
+        /// Ejercicio 5//
+        mostrarMenu();
 
         System.out.print("Digite un numero para calcular factorial: ");
         int numeroFactorial = leer.nextInt();
@@ -108,6 +110,8 @@ public class Main {
 
         System.out.println("Cantidad de numeros mayores que " + limite + ": " + cantidad);
 
+        //Ejercicio 3//
+
         System.out.print("Ingrese la palabra 1: ");
         String palabra1 = leer.nextLine();
         System.out.print("Ingrese la palabra 2: ");
@@ -124,6 +128,8 @@ public class Main {
         boolean existe = buscarPalabra(palabras, palabraBuscada);
 
         System.out.println("La palabra existe: " + existe);
+
+
 
 
     }
@@ -298,6 +304,14 @@ public class Main {
             }
         }
         return false;
+    }
+    public static void mostrarMenu() {
+        System.out.println("===== MENU =====");
+        System.out.println("1. Registrar");
+        System.out.println("2. Listar");
+        System.out.println("3. Salir");
+        System.out.println("================");
+        System.out.println();
     }
 }
 
