@@ -87,6 +87,16 @@ public class Main {
 
         System.out.println("Su nombre completo formateado es: " + formatearNombreCompleto(nombres,apellidos));
 
+        System.out.println("\n==========================");
+        System.out.println("Llamado de octava función");
+        System.out.println("==========================");
+
+        System.out.print("\nIngrese un texto para contar sus palabras: ");
+        String texto = scanner.nextLine();
+
+        System.out.println("La cantidad de palabras es: " + contarPalabras(texto));
+
+
 
 
 
