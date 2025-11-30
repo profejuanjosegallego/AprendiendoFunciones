@@ -130,7 +130,11 @@ public class Main {
         System.out.println("La palabra existe: " + existe);
 
 
+        System.out.print("Ingrese un texto: ");
+        String texto = leer.nextLine();
+        int cantidadDigitos = contarDigitos(texto);
 
+        System.out.println("Cantidad de digitos: " + cantidadDigitos);
 
     }
 
@@ -312,6 +316,18 @@ public class Main {
         System.out.println("3. Salir");
         System.out.println("================");
         System.out.println();
+
+    }
+
+    public static int contarDigitos(String texto) {
+        int contador = 0;
+        for (int i = 0; i < texto.length(); i++) {
+            char caracter = texto.charAt(i);
+            if (Character.isDigit(caracter)) {
+                contador = contador + 1;
+            }
+        }
+        return contador;
     }
 }
 
