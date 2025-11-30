@@ -75,6 +75,19 @@ public class Main {
 
         System.out.println("¿La contraseña es válida?: " + validarContrasena(contrasena));
 
+        System.out.println("\n==========================");
+        System.out.println("Llamado de séptima función");
+        System.out.println("==========================");
+
+        System.out.print("\nIngrese sus nombres: ");
+        String nombres = scanner.nextLine();
+
+        System.out.print("Ingrese sus apellidos: ");
+        String apellidos = scanner.nextLine();
+
+        System.out.println("Su nombre completo formateado es: " + formatearNombreCompleto(nombres,apellidos));
+
+
 
 
 
