@@ -30,6 +30,11 @@ public class Main {
         System.out.print("Ingrese un texto para validar palíndromo: ");
         String textoPalindromo = leer.nextLine();
 
+        System.out.print("Ingrese nombres: ");
+        String nombresEntrada = leer.nextLine();
+
+        System.out.print("Ingrese apellidos: ");
+        String apellidosEntrada = leer.nextLine();
         // matriz
         int[][] matriz = {
                 {1, 2, 3},
@@ -37,11 +42,19 @@ public class Main {
         };
         // arreglo de enteros
         int[] numeros = {5, 10, 3, 8};
-        //Usé un arreglo predefinido para probar el algoritmo de ordenamiento burbuja sin entrada del usuario
+        //arreglo predefinido para probar el algoritmo de ordenamiento burbuja sin entrada del usuario
         int[] digitos = {8, 3, 5, 1, 4};
+        // arreglo de notas
+        int[] notas = {5, 4, 3, 5};
+        // otro arreglo
+        int[] listaNumeros = {2, 5, 8, 1, 10};
+        int limite = 4;
+        // arreglo de palabras
+        String[] palabras = {"Hola", "Mundo", "Java", "Programación"};
+        String palabraBuscada = "java";
+
 
         //llamando las funciones
-
         // llamando a calcular factorial
         int factorial = calcularFactorial(numero);
         //llamando a es primo
@@ -60,10 +73,16 @@ public class Main {
         boolean palindromo = esPalindromo(textoPalindromo);
         // llamando a ordenar burbuja
         ordenarBurbuja(digitos); //funcion void
-
-
-
-
+        // llamando a promedio enteros
+        int promedio = promedioEntero(notas);
+        //llamando a contar numeros mayores del limite
+        int resultado = contarMayoresQueLimite(listaNumeros, limite);
+        // llamando a existe la palabra
+        boolean existe = existePalabra(palabras, palabraBuscada);
+        // llamando a normalizar nombre completo
+        String obtenerNombreCompleto = normalizarNombre(nombresEntrada, apellidosEntrada);
+        //llamando menu
+        mostrarMenu(); //Las funciones void NO se guardan en variables
 
         //salidas
         System.out.println("Factorial: " + factorial);
@@ -75,10 +94,16 @@ public class Main {
         System.out.println("Su nombre completo es: " + nombreCompleto);
         System.out.println("Cantidad de palabras: " + cantidad);
         System.out.println("El texto es palindromo? " + palindromo);
-        System.out.println("Arreglo ordenado:");
-        for (int i = 0; i < digitos.length; i++) {
+        System.out.println("Arreglo ordenado: ");
+        for (int i = 0; i < digitos.length; i++) { // para que muestre el arreglo ordenado
             System.out.print(digitos[i] + " ");
         }
+        System.out.println();
+        System.out.println("Promedio entero: " + promedio);
+        System.out.println("Cantidad de números mayores que " + limite + ": " + resultado);
+        System.out.println("¿Existe la palabra?: " + existe);
+        System.out.println("Nombre completo: " + obtenerNombreCompleto);
+
 
     }
     //FABRICA DE FUNCIONES 🛞
@@ -228,24 +253,85 @@ public class Main {
             limite--;
         }
     }
-
-
     // 1. Crear una función estática que reciba un arreglo de enteros llamado notas
 //    y retorne un int con el promedio de las notas (promedio entero redondeado hacia abajo).
+    public static int promedioEntero(int[] notas) {
+        if (notas == null || notas.length == 0) {
+            return 0;
+        }
+
+        int suma = 0;
+        for (int i = 0; i < notas.length; i++) {
+            suma += notas[i];
+        }
+
+        return suma / notas.length; // promedio entero (redondeado hacia abajo)
+    }
 
 // 2. Crear una función estática que reciba un arreglo de enteros llamado numeros
 //    y un int limite, y retorne cuántos elementos del arreglo son estrictamente mayores que limite.
-
+    public static int contarMayoresQueLimite(int [] listaNumeros, int limite){
+        if (listaNumeros == null || listaNumeros.length == 0) {
+            return 0;
+        }
+        int contador = 0;
+        for (int i = 0; i < listaNumeros.length; i++) {
+            if (listaNumeros[i] > limite) {
+                contador++;
+            }
+        }
+        return contador;
+    }
 // 3. Crear una función estática que reciba un arreglo de String llamado palabras
 //    y un String palabraBuscada, y retorne true si la palabra existe en el arreglo
 //    ignorando mayúsculas y minúsculas, de lo contrario retorne false.
-
+    public static boolean existePalabra(String [] palabras, String palabraBuscada){
+        if (palabras == null || palabraBuscada == null) {
+            return false;
+        }
+        for (int i = 0; i < palabras.length; i++) {
+            if (palabras[i].equalsIgnoreCase(palabraBuscada)) {
+                return true;
+            }
+        }
+        return false;
+    }
 // 4. Crear una función estática que reciba dos String: nombres y apellidos,
 //    quite espacios sobrantes y retorne un String con el nombre completo donde
 //    cada palabra inicia en mayúscula y el resto en minúscula.
+    public static String normalizarNombre(String nombresEntrada, String apellidosEntrada){
+        if (nombresEntrada == null) {
+            nombresEntrada = "";
+        }
+        if (apellidosEntrada == null) {
+            apellidosEntrada = "";
+        }
+        String texto = (nombresEntrada + " " + apellidosEntrada).trim();
+        String[] partes = texto.split("\\s+");
 
+        String resultado = "";
+        for (int i = 0; i < partes.length; i++) {
+            String palabra = partes[i].toLowerCase();
+            String capitalizada = palabra.substring(0, 1).toUpperCase()
+                    + palabra.substring(1);
+            resultado = resultado + capitalizada + " ";
+        }
+        return resultado.trim();
+    }
 // 5. Crear una función estática sin parámetros que imprima en consola un menú de opciones
 //    con al menos tres opciones (por ejemplo: 1. Registrar, 2. Listar, 3. Salir).
+    public static void mostrarMenu(){
+        System.out.println("===== MENÚ DE OPCIONES =====");
+        System.out.println("1. Registrar");
+        System.out.println("2. Listar");
+        System.out.println("3. Salir");
+        System.out.println("============================");
+    }
+
+}
+
+
+
 
 // 6. Crear una función estática que reciba un String llamado texto
 //    y retorne un int con la cantidad de caracteres numéricos (0–9) que aparecen en ese texto.
@@ -268,4 +354,3 @@ public class Main {
 //     ignorando espacios y mayúsculas/minúsculas; de lo contrario retorne false.
 
 
-}
