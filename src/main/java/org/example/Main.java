@@ -142,6 +142,25 @@ public class Main {
 
         System.out.println("El promedio de notas es: " + promediarNotas(notas));
 
+        System.out.println("\n==========================");
+        System.out.println("Llamado de la función 12");
+        System.out.println("==========================");
+
+        System.out.print("Ingrese cual va a ser el número limite: ");
+        int limite = scanner.nextInt();
+
+        System.out.print("\nCuantos números desea ingresar: ");
+        int cantidadNumerosLimite = scanner.nextInt();
+
+        int[] numerosLimite = new int[cantidadNumerosLimite];
+
+        for (int i = 0; i < cantidadNumerosLimite; i++) {
+            System.out.print("Ingrese el siguiente número: ");
+            numerosLimite[i] = scanner.nextInt();
+        }
+
+        System.out.println("La cantidad de números que sobrepasaron el limite es: " + contarCuantosPasaronElLimite(numerosLimite,limite));
+
 
 
 
@@ -307,6 +326,17 @@ public class Main {
         }
         return definitiva;
 
+    }
+
+    public static int contarCuantosPasaronElLimite(int[] numeros,int limite) {
+        int contadorPasaronLimite = 0;
+        for (int i = 0; i < numeros.length; i++) {
+            if (numeros[i]>limite) {
+                contadorPasaronLimite++;
+            }
+
+        }
+        return contadorPasaronLimite;
     }
 
 
