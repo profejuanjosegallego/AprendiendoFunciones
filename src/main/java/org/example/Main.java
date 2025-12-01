@@ -181,6 +181,17 @@ public class Main {
 
         System.out.println("¿Esta su palabra en el arreglo?: " + buscarPalabra(palabras,palabraBuscada));
 
+        System.out.println("\n==========================");
+        System.out.println("Llamado de la función 14");
+        System.out.println("==========================");
+
+        System.out.print("\nIngrese sus nombres: ");
+        String nombresDos = scanner.nextLine();
+        System.out.print("Ingrese sus apellidos: ");
+        String apellidos = scanner.nextLine();
+
+        System.out.print("Aqui esta su nombre: " + corregirNombre(nombresDos,apellidos));
+
 
 
 
@@ -367,6 +378,24 @@ public class Main {
         }
         return false;
     }
+
+    public static String corregirNombre(String nombres, String apellidos) {
+        String completo = (nombres + " " + apellidos).trim().toLowerCase();
+        String[] partes = completo.split("\\s+");
+        String resultado = "";
+
+        for (int i = 0; i < partes.length; i++) {
+            String p = partes[i];
+            resultado += Character.toUpperCase(p.charAt(0)) + p.substring(1);
+            if (i < partes.length - 1) {
+                resultado += " ";
+            }
+        }
+
+        return resultado;
+    }
+
+
 
 
 
