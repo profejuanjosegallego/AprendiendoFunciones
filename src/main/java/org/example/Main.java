@@ -188,9 +188,26 @@ public class Main {
         System.out.print("\nIngrese sus nombres: ");
         String nombresDos = scanner.nextLine();
         System.out.print("Ingrese sus apellidos: ");
-        String apellidos = scanner.nextLine();
+        String apellidosDos = scanner.nextLine();
+        System.out.print("Aqui esta su nombre: " + corregirNombre(nombresDos,apellidosDos));
 
-        System.out.print("Aqui esta su nombre: " + corregirNombre(nombresDos,apellidos));
+        System.out.println("\n==========================");
+        System.out.println("Llamado de la función 15");
+        System.out.println("==========================");
+
+        System.out.println("");
+
+        imprimirMenu();
+
+        System.out.println("\n==========================");
+        System.out.println("Llamado de la función 16");
+        System.out.println("==========================");
+
+        System.out.print("\nIngrese un texto para contar sus números: ");
+        String textoConNumeros = scanner.nextLine();
+
+        System.out.println("La cantidad de números en su texto es de: " + contarNumeros(textoConNumeros));
+
 
 
 
@@ -394,6 +411,29 @@ public class Main {
 
         return resultado;
     }
+
+    public static void imprimirMenu() {
+        System.out.println("===== MENÚ PRINCIPAL =====");
+        System.out.println("1. Registrar");
+        System.out.println("2. Listar");
+        System.out.println("3. Salir");
+    }
+
+    public static int contarNumeros(String texto) {
+        int contador = 0;
+
+        for (int i = 0; i < texto.length(); i++) {
+            char caracter = texto.charAt(i);
+
+            if (caracter >= '0' && caracter <= '9') {
+                contador++;
+            }
+        }
+
+        return contador;
+    }
+
+
 
 
 
