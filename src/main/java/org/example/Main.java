@@ -13,7 +13,10 @@ public class Main {
         String whiteColor = "\u001B[37m";
         System.out.println( greenColor + "¡FABRICA DE FUNCIONES!");
 
-        Integer numero;
+        System.out.println(blueColor + "***************************************************************************");
+
+        int cantidad;
+       /* Integer numero;
         //LLAMADO DE FUNCIONES
         //1°
         while (true){
@@ -29,6 +32,8 @@ public class Main {
             }
         }
 
+        System.out.println(blueColor + "***************************************************************************");
+
         //2°
         while (true){
             System.out.print(blueColor + "Ingrese un numero para validar si es primo " + whiteColor);
@@ -42,6 +47,8 @@ public class Main {
                 System.out.println(redColor + "El numero " + numero + " no es primo, ingrese otro nuevamente.\n");
             }
         }
+
+        System.out.println(blueColor + "***************************************************************************");
 
         //3°
         System.out.print(blueColor + "Ingrese el número de filas: " + whiteColor);
@@ -63,6 +70,8 @@ public class Main {
         System.out.println("\n" + greenColor + "La matriz organizada es:\n" + whiteColor);
         imprimirMatriz(matriz);
 
+        System.out.println(blueColor + "***************************************************************************");
+
         //4°
         leerTeclado.nextLine();
 
@@ -72,6 +81,8 @@ public class Main {
         String resultado = invertirTexto(texto);
 
         System.out.println(purpleColor + "Texto invertido: " + resultado);
+
+        System.out.println(blueColor + "***************************************************************************");
 
         //5°
         while (true) {
@@ -95,6 +106,8 @@ public class Main {
             break;
         }
 
+        System.out.println(blueColor + "***************************************************************************");
+
         //6°
         leerTeclado.nextLine(); // limpiar buffer antes de leer texto
 
@@ -115,6 +128,8 @@ public class Main {
                         "- Un número\n");
             }
         }
+
+        System.out.println(blueColor + "***************************************************************************");
 
         //7°
         while (true) {
@@ -138,6 +153,8 @@ public class Main {
             break;
         }
 
+        System.out.println(blueColor + "***************************************************************************");
+
         //8°
         while (true) {
             System.out.print(blueColor + "Ingrese un texto para contar sus palabras: " + whiteColor);
@@ -153,6 +170,8 @@ public class Main {
             System.out.println(purpleColor + "El texto contiene: " + yellowColor + cantidadPalabras + purpleColor + " palabra(s).\n");
             break;
         }
+
+        System.out.println(blueColor + "***************************************************************************");
 
         //9°
         while (true) {
@@ -173,6 +192,8 @@ public class Main {
                 System.out.println(redColor + "'" + textoPalindromo + "' no es un palíndromo. Intente con otra palabra o frase.\n");
             }
         }
+
+        System.out.println(blueColor + "***************************************************************************");
 
         //10°
         while (true) {
@@ -197,14 +218,189 @@ public class Main {
             }
             System.out.println("\n");
             break;
+        }*/
+
+        System.out.println(blueColor + "***************************************************************************");
+
+        //NUEVAS FUNCIONES
+
+        //1°
+        while (true) {
+            System.out.print(blueColor + "¿Cuántas notas desea ingresar?: " + whiteColor);
+            if (leerTeclado.hasNextInt()) {
+                cantidad = leerTeclado.nextInt();
+                if (cantidad > 0) break;
+
+                System.out.println(redColor + "Debe ingresar una cantidad positiva.\n" + whiteColor);
+            } else {
+                System.out.println(redColor + "Error: debe ingresar un número entero.\n" + whiteColor);
+                leerTeclado.next(); // eliminar texto inválido
+            }
         }
+        int[] notas = new int[cantidad];
+        System.out.println(yellowColor + "Ingrese las " + cantidad + " notas" + whiteColor);
+        for (int i = 0; i < cantidad; i++) {
+            while (true) {
+                System.out.print(blueColor + "Nota " + (i + 1) + ": " + whiteColor);
+                if (leerTeclado.hasNextInt()) {
+                    notas[i] = leerTeclado.nextInt();
+                    break;
+                } else {
+                    System.out.println(redColor + "Error: debe ingresar un número entero.\n" + whiteColor);
+                    leerTeclado.next(); // limpiar basura del buffer
+                }
+            }
+        }
+        int promedio = promedioNotas(notas);
+        System.out.println(greenColor + "\nEl promedio de las notas es: " + yellowColor + promedio + whiteColor);
+
+        System.out.println(blueColor + "***************************************************************************");
+
+        //2°
+        while (true) {
+            System.out.print(blueColor + "\n¿Cuántos números desea ingresar?: " + whiteColor);
+            if (leerTeclado.hasNextInt()) {
+                cantidad = leerTeclado.nextInt();
+                if (cantidad > 0) break;
+                System.out.println(redColor + "Debe ingresar una cantidad positiva.\n" + whiteColor);
+            } else {
+                System.out.println(redColor + "Error: debe ingresar un número entero.\n" + whiteColor);
+                leerTeclado.next();
+            }
+        }
+        int[] numeros = new int[cantidad];
+        System.out.println(yellowColor + "\nIngrese los " + cantidad + " números:" + whiteColor);
+
+        for (int i = 0; i < cantidad; i++) {
+            while (true) {
+                System.out.print(blueColor + "Número " + (i + 1) + ": " + whiteColor);
+                if (leerTeclado.hasNextInt()) {
+                    numeros[i] = leerTeclado.nextInt();
+                    break;
+                } else {
+                    System.out.println(redColor + "Error: debe ingresar un número entero.\n" + whiteColor);
+                    leerTeclado.next();
+                }
+            }
+        }
+        int limite;
+        while (true) {
+            System.out.print(purpleColor + "Ingrese el límite: " + whiteColor);
+            if (leerTeclado.hasNextInt()) {
+                limite = leerTeclado.nextInt();
+                break;
+            } else {
+                System.out.println(redColor + "Error: debe ingresar un número entero.\n" + whiteColor);
+                leerTeclado.next();
+            }
+        }
+        int resultado = contarMayoresQue(numeros, limite);
+
+        System.out.println(greenColor + "\nCantidad de números mayores que " + limite + ": " + yellowColor + resultado + whiteColor);
+
+        System.out.println(blueColor + "***************************************************************************");
+
+        //3°
+        while (true) {
+            System.out.print(blueColor + "¿Cuántas palabras desea ingresar?: " + whiteColor);
+            if (leerTeclado.hasNextInt()) {
+                cantidad = leerTeclado.nextInt();
+                leerTeclado.nextLine(); // limpiar salto de línea
+                if (cantidad > 0) break;
+                System.out.println(redColor + "Debe ingresar una cantidad positiva.\n" + whiteColor);
+            } else {
+                System.out.println(redColor + "Error: debe ingresar un número entero.\n" + whiteColor);
+                leerTeclado.next();
+            }
+        }
+        String[] palabras = new String[cantidad];
+        System.out.println(yellowColor + "\nIngrese las " + cantidad + " palabras:" + whiteColor);
+        for (int i = 0; i < cantidad; i++) {
+            while (true) {
+                System.out.print(blueColor + "Palabra " + (i + 1) + ": " + whiteColor);
+                String entrada = leerTeclado.nextLine().trim();
+
+                if (!entrada.isEmpty()) {
+                    palabras[i] = entrada;
+                    break;
+                } else {
+                    System.out.println(redColor + "Error: la palabra no puede estar vacía.\n" + whiteColor);
+                }
+            }
+        }
+        String palabraBuscada;
+        while (true) {
+            System.out.print(purpleColor + "Ingrese la palabra a buscar: " + whiteColor);
+            palabraBuscada = leerTeclado.nextLine().trim();
+
+            if (!palabraBuscada.isEmpty()) break;
+
+            System.out.println(redColor + "Error: la palabra no puede estar vacía.\n" + whiteColor);
+        }
+        boolean encontrada = buscarPalabra(palabras, palabraBuscada);
+        if (encontrada) {
+            System.out.println(greenColor + "\n✔ La palabra '" + palabraBuscada
+                    + "' SÍ está en el arreglo." + whiteColor);
+        } else {
+            System.out.println(redColor + "\n✘ La palabra '" + palabraBuscada
+                    + "' NO se encuentra en el arreglo." + whiteColor);
+        }
+
+        System.out.println(blueColor + "***************************************************************************");
+
+        //4°
+        String nombres, apellidos;
+        while (true) {
+            System.out.print(yellowColor + "Ingrese sus nombres: " + whiteColor);
+            nombres = leerTeclado.nextLine().trim();
+
+            if (nombres.isEmpty()) {
+                System.out.println(redColor + "Error: Los nombres no pueden estar vacíos." + whiteColor);
+            } else {
+                break;
+            }
+        }
+        while (true) {
+            System.out.print(yellowColor + "Ingrese sus apellidos: " + whiteColor);
+            apellidos = leerTeclado.nextLine().trim();
+
+            if (apellidos.isEmpty()) {
+                System.out.println(redColor + "Error: Los apellidos no pueden estar vacíos." + whiteColor);
+            } else {
+                break;
+            }
+        }
+        String nombreCompleto = formatearNombreCompleto(nombres, apellidos);
+        System.out.println(greenColor + "\nNombre completo formateado: " + whiteColor + nombreCompleto);
+
+        System.out.println(blueColor + "***************************************************************************");
+
+        //5°
+        int opcion = -1;
+        while (true) {
+            mostrarMenu();
+            System.out.print(yellowColor + "Seleccione una opción (1-3): " + whiteColor);
+            if (!leerTeclado.hasNextInt()) {
+                System.out.println(redColor + "Error: Debe ingresar un número entero válido.\n" + whiteColor);
+                leerTeclado.nextLine();
+                continue;
+            }
+            opcion = leerTeclado.nextInt();
+            leerTeclado.nextLine(); // limpia buffer
+            if (opcion < 1 || opcion > 3) {
+                System.out.println(redColor + "Error: Debe ingresar un número entre 1 y 3.\n" + whiteColor);
+            } else {
+                break;
+            }
+        }
+        System.out.println(greenColor + "\nElegiste la opción: " + opcion + whiteColor);
+
+        System.out.println(blueColor + "***************************************************************************");
     }
-
-
 
     //FABRICA DE FUNCIONES 🛞
 
-    // PRIMERA FUNCION: *************************************************************************** //
+   /* // PRIMERA FUNCION: *************************************************************************** //
     public static Integer calcularFactorial(Integer numero) {
         if (numero < 0) {
             return -1;
@@ -377,25 +573,94 @@ public class Main {
             limite--;
         }
     }
+    // *************************************************************************** // */
+
     // *************************************************************************** //
 
+    //NUEVAS FUNCIONES //
 
     // 1. Crear una función estática que reciba un arreglo de enteros llamado notas
 //    y retorne un int con el promedio de las notas (promedio entero redondeado hacia abajo).
 
+    public static int promedioNotas(int[] notas) {
+        if (notas == null || notas.length == 0) {
+            return 0;
+        }
+
+        int suma = 0;
+        for (int nota : notas) {
+            suma += nota;
+        }
+
+        // División entera = promedio redondeado hacia abajo automáticamente
+        return suma / notas.length;
+    }
+
 // 2. Crear una función estática que reciba un arreglo de enteros llamado numeros
 //    y un int limite, y retorne cuántos elementos del arreglo son estrictamente mayores que limite.
+
+    public static int contarMayoresQue(int[] numeros, int limite) {
+        if (numeros == null || numeros.length == 0) {
+            return 0;
+        }
+
+        int contador = 0;
+        for (int n : numeros) {
+            if (n > limite) {
+                contador++;
+            }
+        }
+        return contador;
+    }
 
 // 3. Crear una función estática que reciba un arreglo de String llamado palabras
 //    y un String palabraBuscada, y retorne true si la palabra existe en el arreglo
 //    ignorando mayúsculas y minúsculas, de lo contrario retorne false.
 
+    public static boolean buscarPalabra(String[] palabras, String palabraBuscada) {
+        if (palabras == null || palabras.length == 0 || palabraBuscada == null) {
+            return false;
+        }
+
+        for (String p : palabras) {
+            if (p != null && p.equalsIgnoreCase(palabraBuscada)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
 // 4. Crear una función estática que reciba dos String: nombres y apellidos,
 //    quite espacios sobrantes y retorne un String con el nombre completo donde
 //    cada palabra inicia en mayúscula y el resto en minúscula.
 
+    public static String formatearNombreCompleto(String nombres, String apellidos) {
+        String texto = nombres + " " + apellidos;
+        texto = texto.trim().replaceAll("\\s+", " ");
+        String[] palabras = texto.split(" ");
+        StringBuilder resultado = new StringBuilder();
+        for (String p : palabras) {
+            String palabraCap = p.substring(0,1).toUpperCase() + p.substring(1).toLowerCase();
+            resultado.append(palabraCap).append(" ");
+        }
+        return resultado.toString().trim();
+    }
+
 // 5. Crear una función estática sin parámetros que imprima en consola un menú de opciones
 //    con al menos tres opciones (por ejemplo: 1. Registrar, 2. Listar, 3. Salir).
+
+    public static void mostrarMenu() {
+        String redColor = "\u001B[31m";
+        String greenColor = "\u001B[32m";
+        String yellowColor = "\u001B[33m";
+        String blueColor = "\u001B[34m";
+        String purpleColor = "\u001B[35m";
+        String whiteColor = "\u001B[37m";
+        System.out.println(purpleColor + "\n===== MENÚ PRINCIPAL =====" + whiteColor);
+        System.out.println(blueColor + "1." + whiteColor + " Registrar");
+        System.out.println(blueColor + "2." + whiteColor + " Listar");
+        System.out.println(blueColor + "3." + whiteColor + " Salir\n");
+    }
 
 // 6. Crear una función estática que reciba un String llamado texto
 //    y retorne un int con la cantidad de caracteres numéricos (0–9) que aparecen en ese texto.
