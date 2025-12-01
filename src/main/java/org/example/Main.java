@@ -1,18 +1,23 @@
 package org.example;
 
 import java.util.Scanner;
+import java.util.Arrays;
 
 public class Main {
     public static void main(String[] args) {
         System.out.println("Hello world!");
+
         //simulando para pedir datos
         Scanner leer = new Scanner(System.in);
 
         System.out.print("Ingrese un número: ");
         int numero = leer.nextInt();
+
+        System.out.print("Ingrese la longitud esperada: ");
+        int longitudEsperada = leer.nextInt();
         leer.nextLine();
 
-        System.out.print("Ingrese un texto: ");
+        System.out.print("Ingrese una palabra: ");
         String texto = leer.nextLine();
 
         System.out.print("Ingrese contraseña: ");
@@ -35,6 +40,12 @@ public class Main {
 
         System.out.print("Ingrese apellidos: ");
         String apellidosEntrada = leer.nextLine();
+
+        System.out.print("Ingrese un texto con caracteres numericos: ");
+        String textoUno = leer.nextLine();
+
+        System.out.print("Ingrese la cédula: ");
+        String cedula = leer.nextLine();
         // matriz
         int[][] matriz = {
                 {1, 2, 3},
@@ -52,6 +63,9 @@ public class Main {
         // arreglo de palabras
         String[] palabras = {"Hola", "Mundo", "Java", "Programación"};
         String palabraBuscada = "java";
+        // arreglo de valores
+        int[] valores = {2, 5, 8, 12, 15};
+        int objetivo = 10;
 
 
         //llamando las funciones
@@ -83,6 +97,17 @@ public class Main {
         String obtenerNombreCompleto = normalizarNombre(nombresEntrada, apellidosEntrada);
         //llamando menu
         mostrarMenu(); //Las funciones void NO se guardan en variables
+        //llamando contar digitos
+        int cantidadDigitos = contarDigitos(textoUno);
+        // llamando a es valida la cedula
+        boolean esValida = validarCedula(cedula, longitudEsperada);
+        // llamando a numero mas cercano
+        int solucion = numeroMasCercano(valores, objetivo);
+        //llamando saludar
+        String mensaje = saludarSegunHora(10, "Juan");
+        // llamando son Anagramas
+        boolean salida = sonAnagramas("Roma", "Amor");
+
 
         //salidas
         System.out.println("Factorial: " + factorial);
@@ -103,6 +128,11 @@ public class Main {
         System.out.println("Cantidad de números mayores que " + limite + ": " + resultado);
         System.out.println("¿Existe la palabra?: " + existe);
         System.out.println("Nombre completo: " + obtenerNombreCompleto);
+        System.out.println("Cantidad de caracteres numéricos: " + cantidadDigitos);
+        System.out.println("¿La cédula es válida?: " + esValida);
+        System.out.println("Número más cercano al objetivo: " + solucion);
+        System.out.println(mensaje);
+        System.out.println("¿Son anagramas?: " + salida);
 
 
     }
@@ -327,30 +357,108 @@ public class Main {
         System.out.println("3. Salir");
         System.out.println("============================");
     }
-
-}
-
-
-
-
 // 6. Crear una función estática que reciba un String llamado texto
 //    y retorne un int con la cantidad de caracteres numéricos (0–9) que aparecen en ese texto.
+    public static int contarDigitos(String textoUno) {
+        if (textoUno == null) {
+            return 0;
+        }
+        int contador = 0;
+        for (int i = 0; i < textoUno.length(); i++) {
+            char caracter = textoUno.charAt(i);
 
+            if (Character.isDigit(caracter)) {
+                contador++;
+            }
+        }
+        return contador;
+    }
 // 7. Crear una función estática que reciba un String llamado cedula
 //    y un int longitudEsperada, y retorne true si la cédula tiene exactamente esa longitud
 //    y todos sus caracteres son dígitos, de lo contrario retorne false.
+    public static  boolean validarCedula (String cedula, int longitudEsperada) {
+        if (cedula == null) {
+            return false;
+        }
+        if (cedula.length() != longitudEsperada) {
+            return false;
+        }
+        for (int i = 0; i < cedula.length(); i++) {
+            char caracter = cedula.charAt(i);
 
+            if (!Character.isDigit(caracter)) {
+                return false;
+            }
+        }
+        return true;
+    }
 // 8. Crear una función estática que reciba un arreglo de enteros llamado numeros
 //    y un int objetivo, y retorne el número del arreglo cuya diferencia absoluta con
 //    objetivo sea la más pequeña. Si el arreglo está vacío, retornar Integer.MIN_VALUE.
+     public static int numeroMasCercano(int[] valores, int objetivo) {
+         if (valores == null || valores.length == 0) {
+             return Integer.MIN_VALUE;
+         }
+         int masCercano = valores[0];
+         int diferenciaMinima = Math.abs(valores[0] - objetivo);
+         for (int i = 1; i < valores.length; i++) {
+             int diferenciaActual = Math.abs(valores[i] - objetivo);
 
+             if (diferenciaActual < diferenciaMinima) {
+                 diferenciaMinima = diferenciaActual;
+                 masCercano = valores[i];
+             }
+         }
+         return masCercano;
+     }
 // 9. Crear una función estática que reciba un int hora (entre 0 y 23) y un String nombre,
 //    y retorne un saludo dependiendo de la hora:
 //    0–11: "Buenos días", 12–17: "Buenas tardes", 18–23: "Buenas noches",
 //    seguido del nombre (por ejemplo: "Buenos días Juan").
+      public static String saludarSegunHora(int hora, String nombre) {
+          if (nombre == null) {
+              nombre = "";
+          }
+          String saludo;
 
+          if (hora >= 0 && hora <= 11) {
+              saludo = "Buenos días";
+          } else if (hora >= 12 && hora <= 17) {
+              saludo = "Buenas tardes";
+          } else if (hora >= 18 && hora <= 23) {
+              saludo = "Buenas noches";
+          } else {
+              saludo = "Hora inválida";
+          }
+          return saludo + " " + nombre;
+      }
 // 10. Crear una función estática que reciba dos String: texto1 y texto2,
 //     y retorne true si son anagramas entre sí (tienen las mismas letras con la misma cantidad),
 //     ignorando espacios y mayúsculas/minúsculas; de lo contrario retorne false.
+       public  static boolean sonAnagramas(String texto1, String texto2) {
+           if (texto1 == null || texto2 == null) {
+               return false;
+           }
 
+           // 1. Normalizar textos
+           texto1 = texto1.toLowerCase().replace(" ", "");
+           texto2 = texto2.toLowerCase().replace(" ", "");
+
+           // 2. Comparar longitudes
+           if (texto1.length() != texto2.length()) {
+               return false;
+           }
+
+           // 3. Convertir a arreglos de caracteres
+           char[] arreglo1 = texto1.toCharArray();
+           char[] arreglo2 = texto2.toCharArray();
+
+           // 4. Ordenar
+           Arrays.sort(arreglo1);
+           Arrays.sort(arreglo2);
+
+           // 5. Comparar arreglos
+           return Arrays.equals(arreglo1, arreglo2);
+       }
+}
 
