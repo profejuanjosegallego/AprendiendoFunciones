@@ -6,7 +6,7 @@ public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        /*System.out.println("==========================");
+        System.out.println("==========================");
         System.out.println("Llamado de primera función");
         System.out.println("==========================");
 
@@ -220,7 +220,7 @@ public class Main {
         System.out.print("Ingrese su cédula: ");
         String cedula = scanner.nextLine();
 
-        System.out.println("¿Es su cédula valida? " + validarCedula(cedula,digitosCedula));*/
+        System.out.println("¿Es su cédula valida? " + validarCedula(cedula,digitosCedula));
 
         System.out.println("\n==========================");
         System.out.println("Llamado de la función 18");
@@ -241,12 +241,33 @@ public class Main {
 
         System.out.println("El número mas cercano a " + objetivo + " es: " + encontrarNumeroMasCercano(numerosArreglo,objetivo));
 
+        System.out.println("\n==========================");
+        System.out.println("Llamado de la función 19");
+        System.out.println("==========================");
 
+        scanner.nextLine();
 
+        System.out.print("\nIngrese su nombre: ");
+        String nombreTres = scanner.nextLine();
 
+        System.out.print("Ingrese la hora actual: ");
+        int hora = scanner.nextInt();
 
+        System.out.println(saludarSegunHora(hora,nombreTres));
 
+        System.out.println("\n==========================");
+        System.out.println("Llamado de la función 20");
+        System.out.println("==========================");
 
+        scanner.nextLine();
+
+        System.out.print("\nIngrese el primer texto: ");
+        String texto1 = scanner.nextLine();
+
+        System.out.print("Ingrese el segundo texto: ");
+        String texto2 = scanner.nextLine();
+
+        System.out.println("¿Son anagramas? " + validarAnagramas(texto1,texto2));
     }
 
 
@@ -506,13 +527,42 @@ public class Main {
         return masCercano;
     }
 
+    public static String saludarSegunHora(int hora, String nombre) {
 
+        if (hora >= 0 && hora <= 11) {
+            return "Buenos días " + nombre;
+        } else if (hora >= 12 && hora <= 17) {
+            return "Buenas tardes " + nombre;
+        } else if (hora >= 18 && hora <= 23) {
+            return "Buenas noches " + nombre;
+        } else {
+            return "Hora inválida";
+        }
+    }
 
+    public static boolean validarAnagramas(String texto1, String texto2) {
 
+        String textoLimpio1 = texto1.toLowerCase().replace(" ", "");
+        String textolimpio2 = texto2.toLowerCase().replace(" ", "");
 
+        if (textoLimpio1.length() != textolimpio2.length()) {
+            return false;
+        }
 
+        for (int i = 0; i < textoLimpio1.length(); i++) {
+            char letra = textoLimpio1.charAt(i);
 
+            int posicion = textolimpio2.indexOf(letra);
 
+            if (posicion == -1) {
+                return false;
+            }
+
+            textolimpio2 = textolimpio2.substring(0, posicion) + textolimpio2.substring(posicion + 1);
+        }
+
+        return true;
+    }
 
     // 1. Crear una función estática que reciba un arreglo de enteros llamado notas
 //    y retorne un int con el promedio de las notas (promedio entero redondeado hacia abajo).
