@@ -6,7 +6,7 @@ public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-        System.out.println("==========================");
+        /*System.out.println("==========================");
         System.out.println("Llamado de primera función");
         System.out.println("==========================");
 
@@ -207,6 +207,41 @@ public class Main {
         String textoConNumeros = scanner.nextLine();
 
         System.out.println("La cantidad de números en su texto es de: " + contarNumeros(textoConNumeros));
+
+        System.out.println("\n==========================");
+        System.out.println("Llamado de la función 17");
+        System.out.println("==========================");
+
+        System.out.print("\nCuantos digitos tendra la cédula: ");
+        int digitosCedula = scanner.nextInt();
+
+        scanner.nextLine();
+
+        System.out.print("Ingrese su cédula: ");
+        String cedula = scanner.nextLine();
+
+        System.out.println("¿Es su cédula valida? " + validarCedula(cedula,digitosCedula));*/
+
+        System.out.println("\n==========================");
+        System.out.println("Llamado de la función 18");
+        System.out.println("==========================");
+
+        System.out.print("\nIngrese la cantidad de números que tendra el arreglo: ");
+        int cantidadNumerosArreglo = scanner.nextInt();
+
+        int[] numerosArreglo = new int[cantidadNumerosArreglo];
+
+        for (int i = 0; i < cantidadNumerosArreglo; i++) {
+            System.out.print("Ingrese el siguiente número: ");
+            numerosArreglo[i] = scanner.nextInt();
+        }
+
+        System.out.print("Ingrese el número objetivo para encontrar al más cercano: ");
+        int objetivo = scanner.nextInt();
+
+        System.out.println("El número mas cercano a " + objetivo + " es: " + encontrarNumeroMasCercano(numerosArreglo,objetivo));
+
+
 
 
 
@@ -432,6 +467,46 @@ public class Main {
 
         return contador;
     }
+
+    public static boolean validarCedula(String cedula, int digitosCedula) {
+
+        if (cedula.length() != digitosCedula) {
+            return false;
+        }
+
+        for (int i = 0; i < cedula.length(); i++) {
+            char digito = cedula.charAt(i);
+
+            if (digito < '0' || digito > '9') {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    public static int encontrarNumeroMasCercano(int[] numeros, int objetivo) {
+
+        if (numeros.length == 0) {
+            return Integer.MIN_VALUE;
+        }
+
+        int masCercano = numeros[0];
+        int menorDiferencia = Math.abs(numeros[0] - objetivo);
+
+        for (int i = 1; i < numeros.length; i++) {
+            int diferenciaActual = Math.abs(numeros[i] - objetivo);
+
+            if (diferenciaActual < menorDiferencia) {
+                menorDiferencia = diferenciaActual;
+                masCercano = numeros[i];
+            }
+        }
+
+        return masCercano;
+    }
+
+
 
 
 
