@@ -16,7 +16,7 @@ public class Main {
         System.out.println(blueColor + "***************************************************************************");
 
         int cantidad;
-       Integer numero;
+        Integer numero;
         //LLAMADO DE FUNCIONES
         //1°
         while (true){
