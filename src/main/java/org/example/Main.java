@@ -1,14 +1,87 @@
 package org.example;
 
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Hello world!");
+        Scanner leer = new Scanner(System.in);
+
+        // DATOS DE ENTRADA DEL USUARI@
+
+        System.out.print("Ingrese un número: ");
+        int numero = leer.nextInt();
+        leer.nextLine(); // limpiamos el buffer
+
+        System.out.print("Ingrese un texto: ");
+        String texto = leer.nextLine();
+
+        System.out.print("Ingrese contraseña: ");
+        String contrasena = leer.nextLine();
+
+        System.out.print("Ingrese sus nombres: ");
+        String nombres = leer.nextLine();
+
+        System.out.print("Ingrese sus apellidos: ");
+        String apellidos = leer.nextLine();
+
+        System.out.print("Ingrese una frase: ");
+        String frase = leer.nextLine();
+
+        System.out.print("Ingrese un texto para validar palíndromo: ");
+        String textoPalindromo = leer.nextLine();
+
+        // Matriz- esta no se llama por que no es una función sino mas bien un dato
+        int[][] matriz = {
+                {1, 2, 3},
+                {4, 5, 6}
+        };
+
+        // Estos dson datos de prueba para las funciones2
+
+        int[] numeros = {5, 10, 3, 8};
+        int[] digitos = {8, 3, 5, 1, 4};
+
+
+        // LLAMADO A FUNCIONES
+
+        int factorial = calcularFactorial(numero);
+        boolean primo = esPrimo(numero);
+        String textoInvertido = invertirTexto(texto);
+        int segundoMayor = obtenerSegundoMayor(numeros);
+        boolean contrasenaValida = validarContrasena(contrasena);
+        String nombreCompleto = formatearNombreCompleto(nombres, apellidos);
+        int cantidadPalabras = contarPalabras(frase);
+        boolean esPalindromoTexto = esPalindromo(textoPalindromo);
+
+        ordenarBurbuja(digitos); // esta es una función void
+        // la cual consiste en no devolver ningun valor, solo ejecuta y no entrega resultado
+        // por lo tanto solo la llamo y luego la imprimimos.
+
+        // SALIDAS
+        System.out.println("\n------ RESULTADOS ------");
+        System.out.println("Factorial: " + factorial);
+        System.out.println("¿Es primo?: " + primo);
+
+        System.out.println("Matriz:");
+        imprimirMatriz(matriz);
+
+        System.out.println("Texto invertido: " + textoInvertido);
+        System.out.println("Segundo mayor del arreglo: " + segundoMayor);
+        System.out.println("¿La contraseña es válida?: " + contrasenaValida);
+        System.out.println("Nombre completo: " + nombreCompleto);
+        System.out.println("Cantidad de palabras: " + cantidadPalabras);
+        System.out.println("¿Es palíndromo?: " + esPalindromoTexto);
+
+        System.out.print("Arreglo ordenado: ");
+        for (int num : digitos) {
+            System.out.print(num + " ");
+        }
     }
 
 
-    //FABRICA DE FUNCIONES 🛞
+    //FABRICA DE FUNCIONES
 
-
+    //1. calcular factorial
     public static int calcularFactorial(int numero) {
         if (numero < 0) {
             return -1;
