@@ -1,8 +1,96 @@
 package org.example;
 
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        System.out.println("Hello world!");
+
+        Scanner leer = new Scanner(System.in);
+
+        System.out.print("Ingrese nombre: ");
+        String nombre = leer.nextLine();
+        System.out.print("Ingrese apellido: ");
+        String apellido = leer.nextLine();
+        System.out.print("Ingrese una contraseña para verificación: ");
+        String contrasena = leer.nextLine();
+        System.out.print("Ingrese el texto de su preferencia para invertir: ");
+        String texto = leer.nextLine();
+        System.out.print("Ingrese la palabra que desea buscar: ");
+        String palabraBuscada = leer.nextLine();
+        System.out.print("¿Cuántas palabras desea ingresar?: ");
+        int cantidadPalabras = leer.nextInt();
+        System.out.print("Digite un numero de preferencia: ");
+        int numero = leer.nextInt();
+        System.out.print("Cuantas filas tendra la Matriz: ");
+        int filas = leer.nextInt();
+        System.out.print("Cuantas columnas tendra la Matriz: ");
+        int columnas = leer.nextInt();
+        System.out.print("Cuantos numeros deseas ingresar para encontrar el segundo mayor?: ");
+        int cantidadNumerosSegundoMayor = leer.nextInt();
+        System.out.print("Digite un numero de limite: ");
+        int limite = leer.nextInt();
+        System.out.print("¿Cuantas notas deseas agregar?: ");
+        int cantidadNotas = leer.nextInt();
+
+        String[] palabras = new String[cantidadPalabras];
+
+        System.out.println("Ingrese las palabras:");
+        for (int i = 0; i < cantidadPalabras; i++) {
+            System.out.print("Palabra " + (i + 1) + ": ");
+            palabras[i] = leer.nextLine();
+        }
+
+        int[][] matriz = new int[filas][columnas];
+        System.out.println("Ingrese los valores de la matriz:");
+        for (int i = 0; i < filas; i++) {
+            for (int j = 0; j < columnas; j++) {
+                System.out.print("Valor en [" + i + "][" + j + "]: ");
+                matriz[i][j] = leer.nextInt();
+            }
+        }
+
+        int[] numeros = new int[cantidadNumerosSegundoMayor];
+        System.out.println("Ingrese los numeros del arreglo: ");
+        for (int i = 0; i < cantidadNumerosSegundoMayor; i++) {
+            System.out.print("Numero " + (i + 1) + ": ");
+            numeros[i] = leer.nextInt();
+        }
+
+        int[] notas = new int[cantidadNotas];
+        System.out.println("Ingrese las notas obtenidas: ");
+        for (int i = 0; i < cantidadNotas; i++) {
+            System.out.print("Numero " + (i + 1) + ": ");
+            notas[i] = leer.nextInt();
+        }
+
+        String completo = formatearNombreCompleto(nombre, apellido);
+        String invertido = invertirTexto(texto);
+        boolean encontrada = existePalabra(palabras, palabraBuscada);
+        boolean limpio = esPalindromo(texto);
+        boolean caracter = validarContrasena(contrasena);
+        boolean divisor = esPrimo(numero);
+        int mayores = limitesNumericos(numeros, limite);
+        int partes = contarPalabras(texto);
+        int resultado = calcularFactorial(numero);
+        int segundoMayor = obtenerSegundoMayor(numeros);
+        int promedio = promedioNotas(notas);
+        ordenarBurbuja(numeros);
+
+        System.out.println("El nombre arreglado es: " + completo);
+        System.out.println("La contraseña cumple con tener mayuscula, minuscula y digito: " + caracter);
+        System.out.println("El texto sera invertido, el resultado: " + invertido);
+        System.out.println("El texto ingresado tiene " + partes + " partes");
+        System.out.println("El texto ingresado es un palindromo: " + limpio);
+        System.out.println("¿El numero ingresado es primo?: " + divisor);
+        System.out.println("Factorial de tu número es: " + resultado);
+        System.out.println("Hay " + mayores + " elementos mayores de " + limite);
+        System.out.println("Matriz ingresada:");
+        imprimirMatriz(matriz);
+        System.out.println("El segundo mayor es: " + segundoMayor);
+        System.out.println("El promedio de las notas es: " + promedio);
+        System.out.println("¿La palabra existe en el arreglo?: " + encontrada);
+
+
     }
 
 
@@ -159,16 +247,64 @@ public class Main {
     // 1. Crear una función estática que reciba un arreglo de enteros llamado notas
 //    y retorne un int con el promedio de las notas (promedio entero redondeado hacia abajo).
 
+    public static int promedioNotas(int[] notas) {
+        if (notas == null || notas.length == 0) {
+            return 0;
+        }
+        int suma = 0;
+        for (int indice = 0; indice < notas.length; indice++) {
+            suma = suma + notas[indice];
+        }
+        int promedio = suma / notas.length;
+        return promedio;
+    }
+
 // 2. Crear una función estática que reciba un arreglo de enteros llamado numeros
 //    y un int limite, y retorne cuántos elementos del arreglo son estrictamente mayores que limite.
+
+    public static int limitesNumericos(int[] numeros, int limite) {
+        if (numeros == null || numeros.length == 0) {
+            return 0;
+        }
+
+        int contador = 0;
+        for (int i = 0; i < numeros.length; i++) {
+            if (numeros[i] > limite) {
+                contador++;
+            }
+        }
+        return contador;
+    }
 
 // 3. Crear una función estática que reciba un arreglo de String llamado palabras
 //    y un String palabraBuscada, y retorne true si la palabra existe en el arreglo
 //    ignorando mayúsculas y minúsculas, de lo contrario retorne false.
 
+    public static boolean existePalabra(String[] palabras, String palabraBuscada) {
+        if (palabras == null || palabraBuscada == null) {
+            return false;
+        }
+
+        String buscadaLimpia = palabraBuscada.toLowerCase();
+
+        for (int i = 0; i < palabras.length; i++) {
+            if (palabras[i] != null) {
+                String palabraActual = palabras[i].toLowerCase();
+                if (palabraActual.equals(buscadaLimpia)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+
 // 4. Crear una función estática que reciba dos String: nombres y apellidos,
 //    quite espacios sobrantes y retorne un String con el nombre completo donde
 //    cada palabra inicia en mayúscula y el resto en minúscula.
+
+
 
 // 5. Crear una función estática sin parámetros que imprima en consola un menú de opciones
 //    con al menos tres opciones (por ejemplo: 1. Registrar, 2. Listar, 3. Salir).
